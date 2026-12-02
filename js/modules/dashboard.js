@@ -2,8 +2,8 @@ window.HanYu = window.HanYu || {};
 window.HanYu.Views = window.HanYu.Views || {};
 
 window.HanYu.Views.dashboard = function (container) {
-  const { state, speakChinese, escapeHtml } = window.HanYu.Core;
-  const dict = window.HanYu.DICTIONARY_DATA;
+  const { state, speakChinese, escapeHtml, getAllDictionaryWords } = window.HanYu.Core;
+  const dict = getAllDictionaryWords();
   const grammar = window.HanYu.GRAMMAR_DATA;
   const radicals = window.HanYu.WRITING_DATA.radicals;
 
@@ -73,7 +73,8 @@ window.HanYu.Views.dashboard = function (container) {
         <div class="hero-actions">
           <button class="btn btn-primary" data-jump="pinyin">🎵 Bắt đầu từ Pinyin</button>
           <button class="btn" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.22);" data-jump="writing">✍️ Phòng Luyện Viết</button>
-          <button class="btn" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.22);" data-jump="dictionary">📖 Tra Từ Điển</button>
+          <button class="btn" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.22);" data-jump="listening">🎧 Luyện Nghe & Chính Tả</button>
+          <button class="btn" style="background: rgba(255,255,255,0.14); color: #FFF; border-color: rgba(255,255,255,0.22);" data-jump="exam">⏱️ Thi Thử HSK</button>
         </div>
       </div>
 

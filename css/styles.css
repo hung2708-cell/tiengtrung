@@ -1099,6 +1099,126 @@ button {
   flex-shrink: 0;
 }
 
+/* ================= Listening Lab & Timed Exam ================= */
+.audio-stage-box {
+  background: var(--bg);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.token-dropzone {
+  min-height: 62px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--accent);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.token-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-cn-sans);
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.token-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.token-chip.selected {
+  background: var(--accent);
+  color: #FFF;
+  border-color: var(--accent);
+}
+
+.token-chip:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  align-items: start;
+}
+
+.exam-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.exam-timer.danger {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.quiz-option.exam-selected {
+  border-color: var(--indigo);
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.exam-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.palette-btn {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.palette-btn.answered {
+  background: var(--jade-soft);
+  border-color: var(--jade);
+  color: var(--jade);
+}
+
+.palette-btn.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFF;
+}
+
+.form-input {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+}
+
 /* ================= Toast ================= */
 .toast {
   position: fixed;
@@ -1133,7 +1253,8 @@ button {
   .hero-banner,
   .writing-layout,
   .dict-layout,
-  .combiner-box {
+  .combiner-box,
+  .exam-layout {
     grid-template-columns: 1fr;
   }
   .roadmap-grid,

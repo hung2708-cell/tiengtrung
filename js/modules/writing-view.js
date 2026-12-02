@@ -24,7 +24,7 @@ window.HanYu.Views.writing = function (container, params) {
     if (!infoBox) return;
 
     const info = wData.charInfo[activeChar];
-    const dictHit = window.HanYu.DICTIONARY_DATA.find(d => d.cn === activeChar);
+    const dictHit = window.HanYu.Core.getAllDictionaryWords().find(d => d.cn === activeChar);
 
     if (info) {
       infoBox.innerHTML = `

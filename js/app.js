@@ -26,6 +26,10 @@ window.HanYu = window.HanYu || {};
   }
 
   function navigate(route, params) {
+    if (typeof window.HanYu.AppCleanup === 'function') {
+      window.HanYu.AppCleanup();
+      window.HanYu.AppCleanup = null;
+    }
     const viewFn = window.HanYu.Views[route] || window.HanYu.Views.dashboard;
     currentRoute = route;
 
@@ -49,7 +53,7 @@ window.HanYu = window.HanYu || {};
     }
     const qNorm = normalizeText(q);
 
-    const dictMatches = window.HanYu.DICTIONARY_DATA.filter(w => {
+    const dictMatches = window.HanYu.Core.getAllDictionaryWords().filter(w => {
       const hay = normalizeText([w.cn, w.py, w.pyPlain, w.hv, w.vi].join(' '));
       return w.cn.includes(q) || hay.includes(qNorm);
     }).slice(0, 6);
