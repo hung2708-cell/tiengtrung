@@ -283,6 +283,10 @@ window.HanYu.Views.dictionary = function (container, params) {
         selectedWord = row.dataset.word;
         activeDetailChar = selectedWord.charAt(0);
         renderListAndDetail();
+        if (window.innerWidth <= 1040) {
+          const detailBox = document.getElementById('dict-detail');
+          if (detailBox) detailBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 

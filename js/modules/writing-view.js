@@ -124,15 +124,15 @@ window.HanYu.Views.writing = function (container, params) {
       body.innerHTML = `
         <div class="writing-layout">
           <div class="card" style="text-align:center;">
-            <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; gap:8px; margin-bottom:14px; width:100%;">
               <input
                 id="char-custom-input"
                 type="text"
                 value="${escapeHtml(activeWord)}"
-                placeholder="Nhập chữ/từ Hán bất kỳ (vd: 你好, 谢谢, 梦想)..."
-                style="flex:1; height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); font-size:16px;"
+                placeholder="Nhập chữ Hán (vd: 你好, 梦想)..."
+                style="flex:1; min-width:0; width:100%; height:40px; padding:0 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); font-size:16px;"
               />
-              <button id="char-load-btn" class="btn btn-primary btn-sm">Tải chữ</button>
+              <button id="char-load-btn" class="btn btn-primary btn-sm" style="flex-shrink:0;">Tải chữ</button>
             </div>
 
             <div class="filter-row" style="justify-content:center; margin-bottom:14px;">
@@ -180,12 +180,15 @@ window.HanYu.Views.writing = function (container, params) {
         </div>
       `;
 
+      const stageEl = document.querySelector('.mizige-stage');
+      const stageSize = stageEl ? Math.max(220, Math.round(stageEl.clientWidth)) : 300;
+
       studio = window.HanYu.Writer.createStudio({
         targetEl: document.getElementById('mizige-target'),
         canvasEl: document.getElementById('mizige-canvas'),
         ghostEl: document.getElementById('mizige-ghost'),
         statusEl: document.getElementById('writer-status'),
-        size: 300
+        size: stageSize
       });
 
       studio.loadCharacter(activeChar, studioMode);

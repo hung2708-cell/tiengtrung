@@ -125,6 +125,47 @@ window.HanYu.Views.dashboard = function (container) {
     </div>
 
     <section class="roadmap-grid" id="roadmap-grid"></section>
+
+    <section class="card" style="margin-top:26px; border-left:5px solid var(--jade);">
+      <div class="page-eyebrow" style="color:var(--jade);">Cẩm nang tự học cho người Việt</div>
+      <h2 style="margin:0 0 8px; font-size:20px; font-weight:800;">⏱️ Mất bao lâu để học được tiếng Trung & Lịch học 40 phút/ngày</h2>
+      <p style="margin:0 0 16px; font-size:14px; color:var(--text-secondary);">
+        Nhờ lợi thế <strong>~60–70% từ vựng Hán-Việt tương đồng</strong>, người Việt học tiếng Trung nhanh hơn đáng kể so với người Âu Mỹ nếu đi đúng thứ tự: <em>Pinyin → Nét & Bộ thủ → Từ vựng/Hội thoại → Nghe chép chính tả</em>.
+      </p>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div style="background:var(--bg); padding:13px; border-radius:11px; border:1px solid var(--border);">
+          <div class="badge badge-jade" style="margin-bottom:6px;">1,5 – 3 tháng</div>
+          <div style="font-weight:800; font-size:14.5px;">HSK 1–2 (Sinh tồn)</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Đọc chuẩn Pinyin, giao tiếp du lịch, mua sắm, giới thiệu bản thân (30–45 phút/ngày).</div>
+        </div>
+        <div style="background:var(--bg); padding:13px; border-radius:11px; border:1px solid var(--border);">
+          <div class="badge badge-gold" style="margin-bottom:6px;">4 – 6 tháng</div>
+          <div style="font-weight:800; font-size:14.5px;">HSK 3 (Giao tiếp tốt)</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Trò chuyện đời sống hằng ngày, làm chủ câu 把/被, gõ nhắn tin WeChat trôi chảy.</div>
+        </div>
+        <div style="background:var(--bg); padding:13px; border-radius:11px; border:1px solid var(--border);">
+          <div class="badge badge-red" style="margin-bottom:6px;">8 – 12 tháng</div>
+          <div style="font-weight:800; font-size:14.5px;">HSK 4 (Công sở & Du học)</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Làm việc môi trường tiếng Trung, đủ chuẩn xin học bổng đại học, đọc tin cơ bản.</div>
+        </div>
+        <div style="background:var(--bg); padding:13px; border-radius:11px; border:1px solid var(--border);">
+          <div class="badge badge-indigo" style="margin-bottom:6px;">1,5 – 2,5 năm</div>
+          <div style="font-weight:800; font-size:14.5px;">HSK 5–6 (Thông thạo)</div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Đọc báo, phim không phụ đề, viết học thuật & dùng thành ngữ 4 chữ tự nhiên.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg); padding:14px 16px; border-radius:12px; border:1px solid var(--border); font-size:13.5px;">
+        <strong>📅 Công thức vàng 40 phút mỗi ngày trên Hán Ngữ Đường:</strong>
+        <ul style="margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:5px; color:var(--text-secondary);">
+          <li><strong>10 phút — Khởi động:</strong> Ôn 10–15 thẻ Flashcard ở mục <em>Khóa học HSK</em> hoặc luyện 4 thanh điệu ở <em>Nhập môn Pinyin</em>.</li>
+          <li><strong>10 phút — Viết & Nhớ chữ:</strong> Vào <em>Cách viết & Bộ thủ</em> luyện viết 5 chữ mới bằng chế độ chấm lỗi trên Mễ Tự Cách.</li>
+          <li><strong>10 phút — Ngữ pháp & Hội thoại:</strong> Đọc 1 điểm ngữ pháp, nghe lặp lại bài hội thoại (ẩn Pinyin ở lượt 2).</li>
+          <li><strong>10 phút — Phản xạ nghe:</strong> Chép chính tả 2–3 câu ở <em>Luyện nghe & Chính tả</em>; cuối tuần làm 1 đề ở <em>Thi thử HSK bấm giờ</em>.</li>
+        </ul>
+      </div>
+    </section>
   `;
 
   container.querySelectorAll('[data-jump]').forEach(btn => {

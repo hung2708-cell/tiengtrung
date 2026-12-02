@@ -1,0 +1,10 @@
+{
+  "name": "Hán Ngữ Đường (汉语堂) — Học Tiếng Trung Toàn Diện",
+  "short_name": "Hán Ngữ Đường",
+  "description": "Học tiếng Trung từ đầu đến HSK 6: Pinyin, Khóa học, Ngữ pháp, Cách viết & Bộ thủ, Từ điển Trung-Việt, Luyện nghe & Thi thử HSK.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#C83E37",
+  "lang": "vi"
+}

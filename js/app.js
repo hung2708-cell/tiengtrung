@@ -33,7 +33,7 @@ window.HanYu = window.HanYu || {};
     const viewFn = window.HanYu.Views[route] || window.HanYu.Views.dashboard;
     currentRoute = route;
 
-    document.querySelectorAll('.nav-item').forEach(btn => {
+    document.querySelectorAll('.nav-item, .mb-nav-item[data-route]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.route === route);
     });
 
@@ -131,9 +131,17 @@ window.HanYu = window.HanYu || {};
     updateSidebarProgress();
     if (rateLabel) rateLabel.textContent = `${state.speechRate.toFixed(1)}x`;
 
-    document.querySelectorAll('.nav-item').forEach(btn => {
+    document.querySelectorAll('.nav-item, .mb-nav-item[data-route]').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.route));
     });
+
+    const mbMoreBtn = document.getElementById('mb-more-btn');
+    if (mbMoreBtn) {
+      mbMoreBtn.addEventListener('click', () => {
+        sidebar.classList.add('open');
+        backdrop.classList.add('show');
+      });
+    }
 
     document.getElementById('open-sidebar-btn').addEventListener('click', () => {
       sidebar.classList.add('open');

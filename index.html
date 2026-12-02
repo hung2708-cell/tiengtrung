@@ -2,7 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C83E37" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hán Ngữ Đường" />
+  <link rel="manifest" href="manifest.json" />
   <title>Hán Ngữ Đường (汉语堂) — Học Tiếng Trung Toàn Diện Từ Đầu Đến Nâng Cao</title>
   <meta name="description" content="Nền tảng học tiếng Trung tổng hợp từ Nhập môn Pinyin đến HSK 6: Lộ trình bài bản, Ngữ pháp chi tiết, Mô tả cách viết chữ Hán & Bộ thủ, Từ điển Trung – Việt." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -118,6 +123,30 @@
       </main>
     </div>
   </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng nhanh trên điện thoại">
+    <button class="mb-nav-item active" data-route="dashboard">
+      <span class="mb-icon">🏮</span>
+      <span class="mb-label">Lộ trình</span>
+    </button>
+    <button class="mb-nav-item" data-route="courses">
+      <span class="mb-icon">📚</span>
+      <span class="mb-label">HSK 1–6</span>
+    </button>
+    <button class="mb-nav-item" data-route="writing">
+      <span class="mb-icon">✍️</span>
+      <span class="mb-label">Luyện viết</span>
+    </button>
+    <button class="mb-nav-item" data-route="dictionary">
+      <span class="mb-icon">📖</span>
+      <span class="mb-label">Từ điển</span>
+    </button>
+    <button class="mb-nav-item" id="mb-more-btn" type="button">
+      <span class="mb-icon">☰</span>
+      <span class="mb-label">Thêm</span>
+    </button>
+  </nav>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
