@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hán Ngữ Đường (汉语堂) — Học Tiếng Trung Toàn Diện Từ Đầu Đến Nâng Cao</title>
+  <meta name="description" content="Nền tảng học tiếng Trung tổng hợp từ Nhập môn Pinyin đến HSK 6: Lộ trình bài bản, Ngữ pháp chi tiết, Mô tả cách viết chữ Hán & Bộ thủ, Từ điển Trung – Việt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Hanzi Writer CDN for real stroke-by-stroke animation & guided writing quiz (with built-in offline brush fallback) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand-header">
+        <div class="seal-mark" aria-hidden="true">汉</div>
+        <div class="brand-text">
+          <div class="brand-title">Hán Ngữ Đường</div>
+          <div class="brand-sub">汉语堂 · HSK 0 → 6</div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group-label">Lộ Trình & Nền Tảng</div>
+        <button class="nav-item active" data-route="dashboard">
+          <span class="nav-icon">🏮</span>
+          <span class="nav-label">Tổng quan & Lộ trình</span>
+        </button>
+        <button class="nav-item" data-route="pinyin">
+          <span class="nav-icon">🎵</span>
+          <span class="nav-label">Nhập môn Pinyin</span>
+          <span class="nav-pill">HSK 0</span>
+        </button>
+        <button class="nav-item" data-route="courses">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">Khóa học HSK 1–6</span>
+        </button>
+
+        <div class="nav-group-label">Tra Cứu & Chuyên Sâu</div>
+        <button class="nav-item" data-route="grammar">
+          <span class="nav-icon">📐</span>
+          <span class="nav-label">Ngữ pháp tổng hợp</span>
+        </button>
+        <button class="nav-item" data-route="writing">
+          <span class="nav-icon">✍️</span>
+          <span class="nav-label">Cách viết & Bộ thủ</span>
+        </button>
+        <button class="nav-item" data-route="dictionary">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">Từ điển Trung – Việt</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="xp-card">
+          <div class="xp-row">
+            <span class="xp-title">Tiến độ tích lũy</span>
+            <span id="sidebar-xp" class="xp-value">0 XP</span>
+          </div>
+          <div class="progress-bar">
+            <div id="sidebar-progress-fill" class="progress-fill" style="width: 8%;"></div>
+          </div>
+          <div id="sidebar-stats-mini" class="xp-sub">0 từ đã thuộc · 0 ngữ pháp</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Mở menu">☰</button>
+          <div class="global-search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="global-search-input"
+              type="search"
+              class="global-search-input"
+              placeholder="Tra nhanh chữ Hán, Pinyin (nihao), Hán-Việt, ngữ pháp (把, 比)..."
+              autocomplete="off"
+            />
+            <kbd class="search-kbd">/</kbd>
+            <div id="global-search-results" class="search-dropdown hidden"></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="speech-rate-btn" class="chip-btn" title="Tốc độ phát âm tiếng Trung">
+            🔊 <span id="speech-rate-label">1.0x</span>
+          </button>
+          <button id="theme-toggle-btn" class="icon-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng Tối">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <main id="app-view" class="content-area" tabindex="-1">
+        <!-- Dynamic view renders here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Datasets -->
+  <script defer src="js/data/pinyin.js"></script>
+  <script defer src="js/data/writing.js"></script>
+  <script defer src="js/data/grammar.js"></script>
+  <script defer src="js/data/courses.js"></script>
+  <script defer src="js/data/dictionary.js"></script>
+
+  <!-- Core Engines -->
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/writer.js"></script>
+
+  <!-- Feature Views -->
+  <script defer src="js/modules/dashboard.js"></script>
+  <script defer src="js/modules/pinyin-view.js"></script>
+  <script defer src="js/modules/courses-view.js"></script>
+  <script defer src="js/modules/grammar-view.js"></script>
+  <script defer src="js/modules/writing-view.js"></script>
+  <script defer src="js/modules/dictionary-view.js"></script>
+
+  <!-- App Bootstrap -->
+  <script defer src="js/app.js"></script>
+</body>
+</html>
